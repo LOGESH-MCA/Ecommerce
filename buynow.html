@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Buy Now - Logi Mobiles</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ece9e6, #ffffff);
+      min-height: 100vh;
+      padding: 20px;
+      color: #333;
+    }
+
+    header {
+      font-weight: 700;
+      font-size: 2.8rem;
+      text-align: center;
+      color: #30475e;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      user-select: none;
+      padding: 25px 0 15px 0;
+      position: relative;
+      text-shadow: 1px 1px 3px rgba(48, 71, 94, 0.2);
+      margin-bottom: 30px;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 120px;
+      height: 3px;
+      background: #f54748;
+      border-radius: 10px;
+      transform: translateX(-50%);
+      transition: width 0.4s ease;
+    }
+
+    header:hover::after {
+      width: 180px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 24px rgba(48, 71, 94, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .container:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 36px rgba(48, 71, 94, 0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #30475e;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+      text-align: left;
+      font-size: 1rem;
+    }
+
+    th {
+      background: #3f72af;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 1.2em;
+      font-weight: 700;
+      margin-top: 20px;
+      color: #bc2828;
+    }
+
+    .address-section {
+      margin-top: 30px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #f8f9fa;
+    }
+
+    .address-section h3 {
+      color: #30475e;
+      font-size: 1.4rem;
+      margin-bottom: 15px;
+    }
+
+    .address-form {
+      display: grid;
+      gap: 15px;
+    }
+
+    .form-group {
+      margin: 10px 0;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 14px;
+      border: 2px solid #3f72af;
+      border-radius: 30px;
+      box-sizing: border-box;
+      font-size: 1rem;
+      transition: border-color 0.3s ease;
+      outline: none;
+    }
+
+    .form-group input:focus {
+      border-color: #112d4e;
+    }
+
+    .payment-section {
+      margin-top: 30px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #f8f9fa;
+    }
+
+    .payment-option {
+      margin: 15px 0;
+      padding: 15px;
+      background: #fff;
+      border-radius: 6px;
+      border-left: 4px solid #3f72af;
+      box-shadow: 0 4px 12px rgba(63, 114, 175, 0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .payment-option:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 24px rgba(63, 114, 175, 0.2);
+    }
+
+    .payment-option.upi { border-left-color: #28a745; }
+    .payment-option.card { border-left-color: #f54748; }
+    .payment-option.cod { border-left-color: #ff9900; }
+
+    .upi-qr {
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .upi-qr img {
+      width: 250px;
+      height: 250px;
+      border: 2px solid #28a745;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+      max-width: 100%;
+      transition: border-color 0.3s ease;
+    }
+
+    .upi-qr img:hover {
+      border-color: #1e7e34;
+    }
+
+    .qr-info {
+      background: #e8f5e8;
+      padding: 15px;
+      border-radius: 6px;
+      margin: 10px 0;
+      border-left: 4px solid #28a745;
+      color: #30475e;
+    }
+
+    .btn-pay {
+      display: block;
+      width: 100%;
+      background: #3f72af;
+      color: #fff;
+      border: none;
+      padding: 12px;
+      font-size: 1.1em;
+      border-radius: 30px;
+      cursor: pointer;
+      margin-top: 15px;
+      font-weight: 700;
+      box-shadow: 0 4px 12px rgba(63, 114, 175, 0.3);
+      transition: background 0.3s ease;
+    }
+
+    .btn-pay:hover {
+      background: #112d4e;
+    }
+
+    .btn-upi {
+      background: #28a745 !important;
+      box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
+    }
+
+    .btn-upi:hover {
+      background: #1e7e34 !important;
+    }
+
+    .btn-card {
+      background: #f54748 !important;
+      box-shadow: 0 4px 12px rgba(245, 71, 72, 0.4);
+    }
+
+    .btn-card:hover {
+      background: #d63c3d !important;
+    }
+
+    .btn-cod {
+      background: #ff9900 !important;
+      box-shadow: 0 4px 12px rgba(255, 153, 0, 0.4);
+    }
+
+    .btn-cod:hover {
+      background: #e68a00 !important;
+    }
+
+    .payment-instructions {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 6px;
+      padding: 15px;
+      margin: 10px 0;
+      color: #856404;
+    }
+  </style>
+</head>
+<body>
+  <header>Checkout Page</header>
+  <div class="container">
+    <h2>Your Order Summary</h2>
+    <table id="orderTable"></table>
+    <div class="total" id="totalAmount"></div>
+
+    <!-- Delivery Address Section -->
+    <div class="address-section">
+      <h3>Delivery Address</h3>
+      <form id="addressForm">
+        <div class="address-form">
+          <div class="form-group">
+            <input type="text" id="fullName" placeholder="Full Name" required>
+          </div>
+          <div class="form-group">
+            <input type="text" id="addressLine" placeholder="Address Line (House No, Street)" required>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <div class="form-group" style="flex: 1;">
+              <input type="text" id="city" placeholder="City" required>
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <input type="text" id="state" placeholder="State" required>
+            </div>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <div class="form-group" style="flex: 1;">
+              <input type="text" id="postalCode" placeholder="Postal Code" maxlength="6" required>
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <input type="text" id="phone" placeholder="Phone Number" maxlength="10" required>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Payment Options -->
+    <div class="payment-section">
+      <h3>Select Payment Method</h3>
+      
+      <!-- UPI/GPay QR Option with Your Static QR -->
+      <div class="payment-option upi">
+        <h4>💳 Pay with GPay / PhonePe / Paytm</h4>
+        <div class="qr-info">
+          <p><strong>📱 Pay to:</strong> 9345431755</p>
+          <p><strong>🏪 Merchant:</strong> Logi Mobiles</p>
+          <p><strong>💰 Amount:</strong> ₹<span id="qrAmountDisplay">0</span></p>
+          <p><small>Payment Reference: ORDER-<span id="orderRef"></span></small></p>
+        </div>
+        
+        <div class="upi-qr">
+          <img src="images/qr.jpg" alt="UPI QR Code" id="staticQrCode">
+          <p style="margin-top: 10px; color: #34a853; font-weight: bold;">
+            👆 Scan this QR Code with your UPI app
+          </p>
+        </div>
+        
+        <button class="btn-pay btn-upi" onclick="confirmUpiPayment()">
+          ✅ Confirm UPI Payment
+        </button>
+      </div>
+
+      <!-- Card Payment Option -->
+      <div class="payment-option card">
+        <h4>💳 Credit/Debit Card</h4>
+        <form id="cardForm">
+          <div class="form-group">
+            <input type="text" id="cardNumber" placeholder="Card Number (**** **** **** ****)" maxlength="19" required>
+          </div>
+          <div style="display: flex; gap: 10px;">
+            <div class="form-group" style="flex: 1;">
+              <input type="text" id="expiry" placeholder="MM/YY" maxlength="5" required>
+            </div>
+            <div class="form-group" style="flex: 1;">
+              <input type="text" id="cvv" placeholder="CVV" maxlength="3" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <input type="text" id="cardName" placeholder="Name on Card" required>
+          </div>
+          <button type="submit" class="btn-pay btn-card">Pay with Card</button>
+        </form>
+      </div>
+
+      <!-- Cash on Delivery Option -->
+      <div class="payment-option cod">
+        <h4>💵 Cash on Delivery</h4>
+        <div class="payment-instructions">
+          <p>Pay the total amount of ₹<span id="codAmountDisplay">0</span> in cash when your order is delivered.</p>
+          <p><strong>Note:</strong> Please ensure you have the exact amount ready to avoid delays.</p>
+        </div>
+        <button class="btn-pay btn-cod" onclick="confirmCodPayment()">Confirm Cash on Delivery</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const productData = {
+      "Samsung Galaxy S24 Ultra": { price: 129999 },
+      "Samsung Galaxy S24+": { price: 109999 },
+      "Samsung Galaxy Z Fold5": { price: 154999 },
+      "iPhone 16 Pro Max": { price: 149999 },
+      "iPhone 15 Pro": { price: 134999 },
+      "iPhone 15 Plus": { price: 99999 }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const cartParam = params.get("cart");
+    let cartItems = [];
+    let totalAmount = 0;
+
+    try {
+      cartItems = JSON.parse(cartParam);
+    } catch {
+      cartItems = [];
+    }
+
+    const orderTable = document.getElementById("orderTable");
+    const totalDiv = document.getElementById("totalAmount");
+
+    if (!cartItems.length) {
+      orderTable.innerHTML = "<tr><td colspan='4'>Your cart is empty.</td></tr>";
+    } else {
+      const cartMap = {};
+      cartItems.forEach(item => {
+        cartMap[item] ? cartMap[item].qty++ : cartMap[item] = { price: productData[item].price, qty: 1 };
+      });
+
+      let html = `<tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th></tr>`;
+      let total = 0;
+
+      for (let key in cartMap) {
+        const item = cartMap[key];
+        const sub = item.price * item.qty;
+        total += sub;
+        html += `<tr>
+          <td>${key}</td>
+          <td>₹${item.price.toLocaleString()}</td>
+          <td>${item.qty}</td>
+          <td>₹${sub.toLocaleString()}</td>
+        </tr>`;
+      }
+
+      orderTable.innerHTML = html;
+      totalDiv.textContent = `Total Amount: ₹${total.toLocaleString()}`;
+      totalAmount = total;
+      
+      document.getElementById('qrAmountDisplay').textContent = total.toLocaleString();
+      document.getElementById('codAmountDisplay').textContent = total.toLocaleString();
+      document.getElementById('orderRef').textContent = `ORD${Date.now().toString().slice(-6)}`;
+    }
+
+    document.getElementById('cardForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const cardNumber = document.getElementById('cardNumber').value.replace(/\s/g, '');
+      if (cardNumber.length < 13 || cardNumber.length > 19) {
+        alert('Please enter a valid card number');
+        return;
+      }
+      validateAndProceed('Card');
+    });
+
+    function confirmUpiPayment() {
+      const userConfirmed = confirm(
+        `Please confirm you have completed the UPI payment:\n\n` +
+        `Amount: ₹${totalAmount.toLocaleString()}\n` +
+        `To: 9345431755\n` +
+        `Order Ref: ${document.getElementById('orderRef').textContent}\n\n` +
+        `Click OK only after successful payment!`
+      );
+      
+      if (userConfirmed) {
+        validateAndProceed('UPI');
+      }
+    }
+
+    function confirmCodPayment() {
+      const userConfirmed = confirm(
+        `Please confirm you want to proceed with Cash on Delivery:\n\n` +
+        `Amount: ₹${totalAmount.toLocaleString()}\n` +
+        `Order Ref: ${document.getElementById('orderRef').textContent}\n\n` +
+        `You will pay in cash upon delivery.`
+      );
+      
+      if (userConfirmed) {
+        validateAndProceed('Cash on Delivery');
+      }
+    }
+
+    function validateAndProceed(method) {
+      const addressForm = document.getElementById('addressForm');
+      const inputs = addressForm.querySelectorAll('input');
+      let isValid = true;
+
+      inputs.forEach(input => {
+        if (!input.value.trim()) {
+          isValid = false;
+          input.style.borderColor = '#f54748';
+        } else {
+          input.style.borderColor = '#3f72af';
+        }
+      });
+
+      const phone = document.getElementById('phone').value;
+      const postalCode = document.getElementById('postalCode').value;
+
+      if (!/^\d{10}$/.test(phone)) {
+        isValid = false;
+        document.getElementById('phone').style.borderColor = '#f54748';
+        alert('Please enter a valid 10-digit phone number');
+      }
+
+      if (!/^\d{6}$/.test(postalCode)) {
+        isValid = false;
+        document.getElementById('postalCode').style.borderColor = '#f54748';
+        alert('Please enter a valid 6-digit postal code');
+      }
+
+      if (!isValid) {
+        alert('Please fill in all address fields correctly');
+        return;
+      }
+
+      const fullName = document.getElementById('fullName').value;
+      const addressLine = document.getElementById('addressLine').value;
+      const city = document.getElementById('city').value;
+      const state = document.getElementById('state').value;
+
+      alert(`✅ Order confirmed with ${method}!\nAmount: ₹${totalAmount.toLocaleString()}\nThank you for shopping at Logi Mobiles!`);
+      localStorage.removeItem("cartItems");
+      window.location.href = `paynow.html?method=${encodeURIComponent(method)}&amount=${totalAmount}&fullName=${encodeURIComponent(fullName)}&addressLine=${encodeURIComponent(addressLine)}&city=${encodeURIComponent(city)}&state=${encodeURIComponent(state)}&postalCode=${postalCode}&phone=${phone}`;
+    }
+
+    document.getElementById('cardNumber').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\s/g, '').replace(/[^0-9]/gi, '');
+      let formatted = value.match(/.{1,4}/g)?.join(' ') || value;
+      e.target.value = formatted;
+    });
+
+    document.getElementById('expiry').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      if (value.length >= 2) {
+        value = value.substring(0,2) + '/' + value.substring(2,4);
+      }
+      e.target.value = value;
+    });
+
+    document.getElementById('phone').addEventListener('input', function(e) {
+      e.target.value = e.target.value.replace(/[^0-9]/g, '').substring(0, 10);
+    });
+
+    document.getElementById('postalCode').addEventListener('input', function(e) {
+      e.target.value = e.target.value.replace(/[^0-9]/g, '').substring(0, 6);
+    });
+
+    window.addEventListener('load', function() {
+      const qrImg = document.getElementById('staticQrCode');
+      if (totalAmount > 0) {
+        qrImg.style.opacity = '1';
+      }
+    });
+  </script>
+</body>
+</html>

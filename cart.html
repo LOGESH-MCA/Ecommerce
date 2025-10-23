@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - Logi Mobiles</title>
+  <style>
+   * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #ece9e6, #ffffff);
+  min-height: 100vh;
+  padding: 20px;
+  color: #333;
+}
+
+header {
+  font-weight: 700;
+  font-size: 2.4rem;
+  text-align: center;
+  color: #30475e;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 25px 0 15px 0;
+  position: relative;
+  text-shadow: 1px 1px 3px rgba(48, 71, 94, 0.2);
+  margin-bottom: 30px;
+}
+
+header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 100px;
+  height: 3px;
+  background: #f54748;
+  border-radius: 10px;
+  transform: translateX(-50%);
+  transition: width 0.4s ease;
+}
+
+header:hover::after {
+  width: 150px;
+}
+
+.cart-container {
+  max-width: 800px;
+  margin: 40px auto;
+  background: #fff;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 8px 24px rgba(48, 71, 94, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cart-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 36px rgba(48, 71, 94, 0.2);
+}
+
+.cart-item {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cart-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(48, 71, 94, 0.2);
+}
+
+.cart-item img {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 2px solid #3f72af;
+  transition: border-color 0.3s ease;
+}
+
+.cart-item img:hover {
+  border-color: #112d4e;
+}
+
+.cart-item-details {
+  flex: 1;
+  margin-left: 15px;
+  color: #30475e;
+  font-weight: 600;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.quantity-controls button {
+  background: #3f72af;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 4px 8px rgba(63, 114, 175, 0.3);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.quantity-controls button:hover {
+  background: #112d4e;
+  transform: scale(1.05);
+}
+
+.cart-summary {
+  text-align: center;
+  font-size: 1.2em;
+  font-weight: 700;
+  margin-top: 20px;
+  color: #bc2828;
+}
+
+.cart-actions {
+  text-align: center;
+  margin-top: 25px;
+}
+
+.cart-actions button {
+  background: #f54748;
+  color: #fff;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 30px;
+  margin: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 4px 10px rgba(245, 71, 72, 0.25);
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.cart-actions button:hover {
+  background: #d63c3d;
+  transform: scale(1.05);
+}
+  </style>
+</head>
+<body>
+  <header>Your Cart</header>
+
+  <div class="cart-container" id="cartContainer"></div>
+  <div class="cart-summary" id="cartSummary"></div>
+  <div class="cart-actions">
+    <button onclick="clearCart()">Clear Cart</button>
+    <button onclick="goBack()">Continue Shopping</button>
+    <button onclick="buyNow()">Buy Now</button>
+  </div>
+
+  <script>
+    const productData = {
+      "Samsung Galaxy S24 Ultra": { price: 129999, image: "images/samsungs24ultra.jpg" },
+      "Samsung Galaxy S24+": { price: 109999, image: "images/samsungs24.jpg" },
+      "Samsung Galaxy Z Fold5": { price: 154999, image: "images/zfold.jpg" },
+      "iPhone 16 Pro Max": { price: 149999, image: "images/16pro.jpg" },
+      "iPhone 15 Pro": { price: 134999, image: "images/15pro.jpg" },
+      "iPhone 15 Plus": { price: 99999, image: "images/15plus.png" }
+    };
+
+    function loadCart() {
+      let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+      const container = document.getElementById("cartContainer");
+      const summary = document.getElementById("cartSummary");
+      if (!cart.length) return container.innerHTML = "<p>Your cart is empty.</p>";
+
+      const cartMap = {};
+      cart.forEach(item => {
+        cartMap[item] ? cartMap[item].quantity++ : cartMap[item] = {...productData[item], quantity:1};
+      });
+
+      let total = 0;
+      container.innerHTML = "";
+      for (let key in cartMap) {
+        const item = cartMap[key];
+        const subtotal = item.price * item.quantity;
+        total += subtotal;
+
+        container.innerHTML += `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${key}">
+            <div class="cart-item-details">
+              <h3>${key}</h3>
+              <p>Price: ₹${item.price.toLocaleString()}</p>
+              <p>Subtotal: ₹${subtotal.toLocaleString()}</p>
+            </div>
+            <div class="quantity-controls">
+              <button onclick="changeQuantity('${key}', -1)">-</button>
+              <span>${item.quantity}</span>
+              <button onclick="changeQuantity('${key}', 1)">+</button>
+            </div>
+          </div>
+        `;
+      }
+      summary.innerHTML = `Total: ₹${total.toLocaleString()}`;
+    }
+
+    function changeQuantity(name, delta) {
+      let cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+      if (delta === -1) {
+        const index = cart.indexOf(name);
+        if (index !== -1) cart.splice(index, 1);
+      } else {
+        cart.push(name);
+      }
+      localStorage.setItem("cartItems", JSON.stringify(cart));
+      loadCart();
+    }
+
+    function clearCart() { localStorage.removeItem("cartItems"); loadCart(); }
+    function goBack() { window.location.href = "index.html"; }
+    function buyNow() {
+      const cart = JSON.parse(localStorage.getItem("cartItems")) || [];
+      if (!cart.length) return alert("Cart empty!");
+      window.location.href = `buynow.html?cart=${encodeURIComponent(JSON.stringify(cart))}`;
+    }
+
+    loadCart();
+  </script>
+</body>
+</html>

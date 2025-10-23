@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Best Mobile Shopping - Logi Mobiles</title>
+  <link rel="stylesheet" href="page.css" />
+</head>
+<body>
+  <header>LOGI MOBILES</header>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search products..." />
+    <button onclick="searchProducts()">Search</button>
+    <button onclick="viewCart()">Cart <span id="cartCount">0</span></button>
+    <button onclick="clearCart()">Clear Cart</button>
+    <button id="loginBtn" onclick="window.location.href='login.html'">Login</button>
+  </div>
+
+  <div class="categories">
+    <select id="categoryDropdown" onchange="filterCategory(this.value)">
+      <option value="all">All</option>
+      <option value="samsung">Samsung Mobiles</option>
+      <option value="apple">Apple Mobiles</option>
+    </select>
+  </div>
+
+  <div class="products-container">
+    <div class="products" id="productList">
+
+      <div class="product" data-name="Samsung Galaxy S24 Ultra" data-cat="samsung" data-stock="5">
+        <img src="images/samsungs24ultra.jpg" alt="Samsung Galaxy S24 Ultra" />
+        <h3>Samsung Galaxy S24 Ultra</h3>
+        <p>₹1,29,999</p>
+        <p class="stock">Stock: <span>5</span></p>
+        <button onclick="addToCart('Samsung Galaxy S24 Ultra', this)">Add to Cart</button>
+        <button onclick="buyNow('Samsung Galaxy S24 Ultra', this)">Buy Now</button>
+      </div>
+
+      <div class="product" data-name="Samsung Galaxy S24+" data-cat="samsung" data-stock="10">
+        <img src="images/samsungs24.jpg" alt="Samsung Galaxy S24+" />
+        <h3>Samsung Galaxy S24+</h3>
+        <p>₹1,09,999</p>
+        <p class="stock">Stock: <span>10</span></p>
+        <button onclick="addToCart('Samsung Galaxy S24+', this)">Add to Cart</button>
+        <button onclick="buyNow('Samsung Galaxy S24+', this)">Buy Now</button>
+      </div>
+
+      <div class="product" data-name="Samsung Galaxy Z Fold5" data-cat="samsung" data-stock="7">
+        <img src="images/zfold.jpg" alt="Galaxy Z Fold5" />
+        <h3>Samsung Galaxy Z Fold5</h3>
+        <p>₹1,54,999</p>
+        <p class="stock">Stock: <span>7</span></p>
+        <button onclick="addToCart('Samsung Galaxy Z Fold5', this)">Add to Cart</button>
+        <button onclick="buyNow('Samsung Galaxy Z Fold5', this)">Buy Now</button>
+      </div>
+
+      <div class="product" data-name="iPhone 16 Pro Max" data-cat="apple" data-stock="7">
+        <img src="images/16pro.jpg" alt="iPhone 16 Pro Max" />
+        <h3>iPhone 16 Pro Max</h3>
+        <p>₹1,49,999</p>
+        <p class="stock">Stock: <span>7</span></p>
+        <button onclick="addToCart('iPhone 16 Pro Max', this)">Add to Cart</button>
+        <button onclick="buyNow('iPhone 16 Pro Max', this)">Buy Now</button>
+      </div>
+
+      <div class="product" data-name="iPhone 15 Pro" data-cat="apple" data-stock="10">
+        <img src="images/15pro.jpg" alt="iPhone 15 Pro" />
+        <h3>iPhone 15 Pro</h3>
+        <p>₹1,34,999</p>
+        <p class="stock">Stock: <span>10</span></p>
+        <button onclick="addToCart('iPhone 15 Pro', this)">Add to Cart</button>
+        <button onclick="buyNow('iPhone 15 Pro', this)">Buy Now</button>
+      </div>
+
+      <div class="product" data-name="iPhone 15 Plus" data-cat="apple" data-stock="0">
+        <img src="images/15plus.png" alt="iPhone 15 Plus" />
+        <h3>iPhone 15 Plus</h3>
+        <p>₹99,999</p>
+        <p class="stock out-of-stock">Out of Stock</p>
+        <button disabled>Add to Cart</button>
+        <button disabled>Buy Now</button>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2024 Logi Mobiles. All rights reserved.</p>
+  </footer>
+
+  <script>
+    let cartItems = [];
+
+    function filterCategory(category) {
+      document.querySelectorAll(".product").forEach(p => {
+        p.style.display = category === "all" || p.dataset.cat === category ? "block" : "none";
+      });
+    }
+
+    function searchProducts() {
+      const value = document.getElementById("searchInput").value.toLowerCase();
+      document.querySelectorAll(".product").forEach(p => {
+        const name = p.dataset.name.toLowerCase();
+        p.style.display = name.includes(value) ? "block" : "none";
+      });
+    }
+
+    function addToCart(name, btn) {
+      const stockSpan = btn.parentElement.querySelector(".stock span");
+      let stock = parseInt(stockSpan.textContent);
+      if (stock <= 0) return alert("Out of stock!");
+
+      stockSpan.textContent = stock - 1;
+      cartItems.push(name);
+      localStorage.setItem("cartItems", JSON.stringify(cartItems));
+      document.getElementById("cartCount").textContent = cartItems.length;
+    }
+
+    function buyNow(name, btnElement) {
+      const stockSpan = btnElement.parentElement.querySelector(".stock span");
+      if (stockSpan && parseInt(stockSpan.textContent) <= 0) {
+        alert("Out of stock!");
+        return;
+      }
+      
+      const singleItemCart = [name];
+      window.location.href = `buynow.html?cart=${encodeURIComponent(JSON.stringify(singleItemCart))}`;
+    }
+
+    function viewCart() {
+      window.location.href = "cart.html";
+    }
+
+    function clearCart() {
+      localStorage.removeItem("cartItems");
+      document.getElementById("cartCount").textContent = 0;
+    }
+
+    window.onload = () => {
+      cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+      document.getElementById("cartCount").textContent = cartItems.length;
+
+      // Check if user is logged in
+      const isLoggedIn = localStorage.getItem("isLoggedIn");
+      if (isLoggedIn === "true") {
+        document.getElementById("loginBtn").style.display = "none";
+      }
+    };
+  </script>
+</body>
+</html>
